@@ -4,7 +4,7 @@ LMK Controller manages memory profiles for Android devices with Classic LMK or L
 
 ## Installation
 
-Download the 1.5.0 ZIP from [Releases](https://github.com/ferrdishx/LMK-Controller/releases/tag/v1.5.0), install it in your module manager and reboot. On an update, your saved profile and the original system snapshot are preserved. On a first installation, Balanced is selected.
+Install the 1.5.0 ZIP in your module manager and reboot. The GitHub release asset is pending publication. On an update, your saved profile and the original system snapshot are preserved. On a first installation, Balanced is selected.
 
 The installer captures original settings in `/data/adb/lmk_controller/original_state.conf`. The boot service applies the saved profile after Android starts. The native module card reports the saved profile, detected backend, swappiness and active ZRAM algorithm. If your module manager caches its list, reopen it to see the latest values.
 
