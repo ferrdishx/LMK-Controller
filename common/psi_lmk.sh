@@ -203,10 +203,8 @@ _reinit_lmkd() {
         }
     fi
 
-    psi_warn "Restarting lmkd via stop/start"
-    stop lmkd 2>/dev/null
-    sleep 1
-    start lmkd 2>/dev/null
+    psi_warn "lmkd reinit unavailable; restart device if properties do not take effect"
+    return 1
 }
 
 apply_legacy_minfree() {
@@ -308,20 +306,26 @@ apply_zram_swappiness() {
 }
 
 configure_zram_compression() {
-    local algo="${1:-lz4}"
-    local comp_node="/sys/block/zram0/comp_algorithm"
-
-    [ -f "$comp_node" ] || { psi_warn "Node $comp_node not found"; return 1; }
-
-    if grep -q "$algo" "$comp_node" 2>/dev/null; then
-        chmod 0664 "$comp_node" 2>/dev/null
-        echo "$algo" > "$comp_node" 2>/dev/null && \
-            psi_info "ZRAM compression set to $algo" || \
-            psi_warn "Failed to set ZRAM compression algorithm"
-    else
-        psi_warn "Algorithm $algo not available. Keeping kernel default."
-        psi_info "Available algorithms: $(cat $comp_node 2>/dev/null)"
+    local algo="${1:-lz4}" comp_node="/sys/block/zram0/comp_algorithm" active
+    [ -r "$comp_node" ] || { psi_warn "ZRAM algorithm node unavailable"; return 1; }
+    active=$(sed -n 's/.*\[\([^]]*\)\].*/\1/p' "$comp_node")
+    if [ "$active" = "$algo" ]; then
+        psi_info "ZRAM compression already $algo"
+        return 0
     fi
+    if [ -s /sys/block/zram0/disksize ] && [ "$(cat /sys/block/zram0/disksize)" != 0 ]; then
+        psi_warn "ZRAM active with $active; keeping current algorithm (requested $algo)"
+        return 1
+    fi
+    if ! grep -qw "$algo" "$comp_node"; then
+        psi_warn "ZRAM algorithm $algo unsupported"
+        return 1
+    fi
+    printf '%s\n' "$algo" > "$comp_node" 2>/dev/null || {
+        psi_warn "Cannot set ZRAM algorithm $algo"
+        return 1
+    }
+    psi_info "ZRAM compression set to $algo"
 }
 
 read_psi_pressure() {

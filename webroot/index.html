@@ -1,921 +1,131 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="en" data-theme="dark">
 <head>
-  <meta charset="UTF-8"/>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>LMK Controller</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@300;400;500&display=swap" rel="stylesheet">
-  <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="theme-color" content="#171324">
+<title>LMK Controller</title>
+<style>
+:root{font-family:system-ui,-apple-system,"Roboto",sans-serif;color-scheme:dark;--bg:#14121b;--surface:#211e2a;--raised:#302a3e;--chip:#3c324d;--ink:#f1ecf8;--muted:#c2b8ce;--line:#524b5d;--accent:#d4b9ff;--on-accent:#34214d;--green:#c2eacb;--danger:#ffb5ae;--shadow:0 14px 36px #08070d4d}
+:root[data-theme="light"]{color-scheme:light;--bg:#f8f5fc;--surface:#f0ebf5;--raised:#e7def1;--chip:#e5d7f2;--ink:#282032;--muted:#62596c;--line:#cec2d6;--accent:#694394;--on-accent:#fff;--green:#376b49;--danger:#a13434;--shadow:0 14px 36px #45395620}
+*{box-sizing:border-box;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}input{-webkit-user-select:text;user-select:text}html{touch-action:pan-y}button,input{touch-action:manipulation}body{margin:0;background:var(--bg);color:var(--ink)}button,input{font:inherit}button{cursor:pointer;-webkit-tap-highlight-color:transparent}button:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:3px}.shell{max-width:1040px;margin:auto;padding:0 18px 114px}.top{height:82px;display:flex;align-items:center;justify-content:space-between;gap:16px}.brand{display:flex;align-items:center;gap:12px;font-size:16px;font-weight:750;letter-spacing:-.025em}.mark{height:48px;width:48px;display:grid;place-items:center;border-radius:15px;overflow:hidden;background:var(--bg)}.icon-btn{border:0;border-radius:18px;background:var(--raised);color:var(--ink);height:54px;min-width:59px;padding:5px 7px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:10px;font-weight:700}.top-actions{display:flex;gap:8px}.eyebrow{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.12em;color:var(--muted)}h1{font-size:clamp(36px,7vw,62px);letter-spacing:-.055em;line-height:1.04;margin:12px 0}h2{font-size:23px;letter-spacing:-.035em;margin:0 0 15px}.sub{color:var(--muted);line-height:1.5;margin:0}.hero{background:linear-gradient(130deg,#594177 0%,#392947 54%,#252034 100%);color:#fff;border-radius:34px;padding:28px;position:relative;overflow:hidden;min-height:228px}.hero:after{content:"";position:absolute;width:220px;height:220px;border:38px solid #ffffff19;border-radius:45%;right:-48px;top:-30px;transform:rotate(25deg);pointer-events:none}.hero .sub,.hero .eyebrow{color:#ede1f5}.hero-details{display:flex;gap:10px;flex-wrap:wrap;margin-top:25px}.hero-pill{border-radius:99px;padding:9px 13px;background:#ffffff22;font-size:13px;font-weight:650;backdrop-filter:blur(8px)}.sections{display:grid;gap:23px;margin-top:24px}.section{background:var(--surface);border-radius:30px;padding:22px}.section-head{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:14px}.section-head h2{margin:0}.hint{font-size:13px;color:var(--muted);line-height:1.5}.profiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px}.profile{border:2px solid transparent;background:var(--raised);border-radius:27px;text-align:left;color:var(--ink);padding:18px;min-height:162px;display:flex;flex-direction:column;align-items:flex-start;transition:none}.profile:active{transform:scale(.97)}.profile[aria-pressed="true"]{border-color:var(--accent);background:var(--chip)}.profile-icon{display:grid;place-items:center;width:44px;height:44px;border-radius:17px;background:var(--surface);font-size:21px;margin-bottom:auto}.mark img{display:block;width:100%;height:100%;object-fit:cover}.mark svg,.icon-btn svg,.profile-icon svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}.profile-title{font-size:18px;font-weight:760;margin:15px 0 5px}.profile-desc{font-size:12px;color:var(--muted);line-height:1.4}.action-row{display:flex;align-items:center;gap:12px;margin-top:16px;flex-wrap:wrap}.primary{border:0;background:var(--accent);color:var(--on-accent);border-radius:100px;padding:15px 26px;font-weight:750;min-height:50px}.primary:disabled,.tonal:disabled{opacity:.48;cursor:default}.tonal{border:0;background:var(--chip);color:var(--ink);border-radius:100px;padding:12px 18px;font-weight:700;min-height:44px}.outline{border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:100px;padding:12px 18px;min-height:44px}.danger{color:var(--danger)}.status-text{font-size:13px;color:var(--muted);line-height:1.45}.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:11px}.metric{background:var(--raised);border-radius:25px;padding:20px;min-height:122px}.metric-name{color:var(--muted);font-size:13px}.metric-value{font-size:23px;font-weight:750;letter-spacing:-.045em;margin-top:12px;overflow-wrap:anywhere}.meter{height:8px;background:var(--line);border-radius:10px;overflow:hidden;margin-top:14px}.meter span{display:block;height:100%;width:0;background:var(--accent);border-radius:10px;transition:none}.tabs{display:flex;gap:7px;background:var(--surface);padding:7px;border-radius:99px;margin:20px 0}.tab{flex:1;border:0;border-radius:99px;background:transparent;color:var(--muted);padding:12px 10px;font-weight:700}.tab[aria-selected="true"]{background:var(--accent);color:var(--on-accent)}.panel[hidden]{display:none}.row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 0;border-bottom:1px solid var(--line)}.row:last-child{border:0}.row span:last-child{font-weight:700;font-variant-numeric:tabular-nums}.code{font-family:ui-monospace,monospace;font-size:12px;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--muted);max-height:270px;overflow:auto}.input-row{display:flex;gap:9px}.input-row input{flex:1;min-width:0;border:1px solid var(--line);border-radius:18px;background:var(--raised);color:var(--ink);padding:12px}.list{display:grid;gap:8px;margin-top:14px}.list-item{background:var(--raised);padding:10px 12px;border-radius:15px;display:flex;align-items:center;justify-content:space-between;gap:8px;overflow-wrap:anywhere}.list-item button{flex:none}.feedback{position:fixed;bottom:22px;left:50%;transform:translate(-50%,140px);opacity:0;z-index:5;background:var(--ink);color:var(--bg);box-shadow:var(--shadow);border-radius:20px;padding:14px 19px;max-width:calc(100vw - 32px);width:max-content;transition:none}.feedback.show{transform:translate(-50%,0);opacity:1}.footer{text-align:center;color:var(--muted);font-size:12px;margin-top:26px}@media(max-width:620px){.profiles{grid-template-columns:1fr}.profile{min-height:unset;display:grid;grid-template-columns:45px 1fr;column-gap:14px}.profile-icon{grid-row:span 2;margin:0}.mark img{display:block;width:100%;height:100%;object-fit:cover}.mark svg,.icon-btn svg,.profile-icon svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}.profile-title{margin:0}.profile-desc{grid-column:2}.metrics{grid-template-columns:repeat(2,1fr)}.metric:last-child{grid-column:1/-1}.hero{min-height:230px}.section{padding:18px}}@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 
-    :root {
-      --bg:       #0a0a0a;
-      --surface:  #111111;
-      --border:   #1e1e1e;
-      --text:     #e2e2e2;
-      --muted:    #505050;
-      --dim:      #282828;
-      --accent:   #3b82f6;
-      --green:    #22c55e;
-      --red:      #ef4444;
-      --amber:    #f59e0b;
-      --font:     'Geist Mono', 'SF Mono', monospace;
-    }
+@media(prefers-reduced-motion:no-preference){
+.tabs{position:relative;isolation:isolate}.tab{position:relative;z-index:1;transition:color .28s}.tab-indicator{position:absolute;z-index:0;left:7px;top:7px;width:calc((100% - 14px)/3);height:calc(100% - 14px);border-radius:99px;background:var(--accent);transform:translateX(calc(var(--tab-index,0)*100%)) scaleX(1);transition:transform .48s cubic-bezier(.34,1.56,.64,1)}.tabs.switching .tab-indicator{transform:translateX(calc(var(--tab-index,0)*100%)) scaleX(1.06)}.tab[aria-selected="true"]{background:transparent}
+.panel.exit-left{animation:panelOutLeft .15s ease both}.panel.exit-right{animation:panelOutRight .15s ease both}@keyframes panelOutLeft{to{opacity:0;transform:translateX(-20px)}}@keyframes panelOutRight{to{opacity:0;transform:translateX(20px)}}.panel.enter-right{animation:panelRight .27s ease both}.panel.enter-left{animation:panelLeft .27s ease both}@keyframes panelRight{from{opacity:0;transform:translateX(20px)}to{opacity:1;transform:translateX(0)}}@keyframes panelLeft{from{opacity:0;transform:translateX(-20px)}to{opacity:1;transform:translateX(0)}}
+.profile{transition:transform .3s cubic-bezier(.34,1.56,.64,1),border-color .26s,background .26s;transform-origin:center}.profile:active{transform:scale(.97)}.profile[aria-pressed="true"]{box-shadow:inset 0 0 0 1px var(--accent)}.profile-icon svg{transition:transform .35s cubic-bezier(.34,1.56,.64,1)}.profile.selected-pulse .profile-icon svg{transform:scale(1.17) rotate(-7deg)}.profile.selected-pulse{animation:borderPulse .55s ease}.profile.stagger{animation:cardArrival .35s both}.profile.stagger:nth-child(2){animation-delay:50ms}.profile.stagger:nth-child(3){animation-delay:100ms}@keyframes cardArrival{from{opacity:0;transform:translateY(15px)}to{opacity:1;transform:translateY(0)}}@keyframes borderPulse{50%{box-shadow:inset 0 0 0 2px var(--accent),0 0 12px #d4b9ff55}}
+.hero:after{animation:ambient 10s ease-in-out infinite alternate;will-change:transform}@keyframes ambient{from{transform:translate3d(-8px,5px,0) rotate(25deg) scale(.98)}to{transform:translate3d(12px,-9px,0) rotate(25deg) scale(1.05)}}
+.hero-pill.status-pulse{animation:statusPulse .55s ease}.hero-pill.status-pulse .status-inner{display:inline-block;animation:statusSlide .38s ease both}@keyframes statusPulse{50%{box-shadow:0 0 0 5px #ffffff22}}@keyframes statusSlide{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+#refreshBtn.spin svg{animation:refreshSpin .75s cubic-bezier(.22,1,.36,1)}@keyframes refreshSpin{to{transform:rotate(360deg)}}.primary{transition:transform .22s cubic-bezier(.34,1.56,.64,1),background .2s}.primary:active{transform:scale(.94)}.primary.applied{animation:applyPop .52s cubic-bezier(.34,1.56,.64,1)}@keyframes applyPop{0%{transform:scale(.94)}55%{transform:scale(1.06)}100%{transform:scale(1)}}.list-item.new-item{animation:listReveal .33s ease both}@keyframes listReveal{from{opacity:0;max-height:0;padding-top:0;padding-bottom:0;transform:translateY(-8px)}to{opacity:1;max-height:90px;transform:translateY(0)}}
+}
+@media(prefers-reduced-motion:reduce){.tab-indicator{display:none}.tab[aria-selected="true"]{background:var(--accent)}}
+.comparison{margin-top:16px}.comparison .row{font-size:14px}.diagnostic-grid .metric-value{font-size:20px}.row{overflow-wrap:anywhere}.row span:last-child{text-align:right;max-width:55%}
 
-    body {
-      font-family: var(--font);
-      background: var(--bg);
-      color: var(--text);
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      -webkit-font-smoothing: antialiased;
-    }
-
-    header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 18px 20px;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .logo {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-size: 13px;
-      font-weight: 500;
-      letter-spacing: 0.02em;
-      color: var(--text);
-    }
-
-    .logo-mark {
-      width: 22px;
-      height: 22px;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 2px;
-    }
-
-    .logo-mark span {
-      border-radius: 2px;
-      background: var(--accent);
-      transition: opacity 0.4s;
-    }
-
-    .logo-mark span:nth-child(2) { opacity: 0.5; }
-    .logo-mark span:nth-child(3) { opacity: 0.5; }
-    .logo-mark span:nth-child(4) { opacity: 0.25; }
-
-    .ver { font-size: 11px; color: var(--muted); letter-spacing: 0.04em; }
-
-    main {
-      flex: 1;
-      padding: 24px 20px;
-      max-width: 480px;
-      width: 100%;
-      margin: 0 auto;
-      display: flex;
-      flex-direction: column;
-      gap: 24px;
-    }
-
-    .status {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 12px 14px;
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      transition: border-color 0.4s;
-    }
-
-    .status.active-red   { border-color: rgba(239,68,68,0.3); }
-    .status.active-green { border-color: rgba(34,197,94,0.3); }
-    .status.active-blue  { border-color: rgba(59,130,246,0.3); }
-
-    .status-left { display: flex; align-items: center; gap: 8px; }
-
-    .dot {
-      width: 6px; height: 6px; border-radius: 50%;
-      background: var(--green);
-      transition: background 0.3s, box-shadow 0.3s;
-    }
-
-    .dot.red   { background: var(--red);    box-shadow: 0 0 6px var(--red); }
-    .dot.green { background: var(--green);  box-shadow: 0 0 6px var(--green); }
-    .dot.blue  { background: var(--accent); box-shadow: 0 0 6px var(--accent); }
-    .dot.amber { background: var(--amber);  box-shadow: 0 0 6px var(--amber); }
-
-    .status-label { font-size: 11px; color: var(--muted); }
-    .status-value { font-size: 11px; color: var(--text); letter-spacing: 0.06em; }
-
-    .kernel-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      padding: 5px 10px;
-      border: 1px solid var(--border);
-      border-radius: 4px;
-      font-size: 10px;
-      color: var(--muted);
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-    }
-
-    .kernel-badge.psi    { border-color: rgba(34,197,94,0.3);  color: var(--green); }
-    .kernel-badge.legacy { border-color: rgba(245,158,11,0.3); color: var(--amber); }
-    .kernel-badge.classic{ border-color: rgba(59,130,246,0.3); color: var(--accent); }
-
-    .kb-dot {
-      width: 5px; height: 5px; border-radius: 50%;
-      background: currentColor;
-    }
-
-    .label {
-      font-size: 10px;
-      color: var(--muted);
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      margin-bottom: 8px;
-    }
-
-    .modes { display: flex; flex-direction: column; gap: 4px; }
-
-    .mode {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      padding: 14px;
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      cursor: pointer;
-      transition: border-color 0.25s, background 0.25s;
-      user-select: none;
-      -webkit-tap-highlight-color: transparent;
-    }
-
-    .mode:hover { background: var(--surface); }
-
-    .mode.sel-gamer  { border-color: rgba(239,68,68,0.4);  background: rgba(239,68,68,0.04); }
-    .mode.sel-stable { border-color: rgba(34,197,94,0.4);  background: rgba(34,197,94,0.04); }
-    .mode.sel-normal { border-color: rgba(59,130,246,0.4); background: rgba(59,130,246,0.04); }
-
-    .mode-ico {
-      width: 32px; height: 32px;
-      border-radius: 5px;
-      display: flex; align-items: center; justify-content: center;
-      flex-shrink: 0;
-      font-size: 15px;
-      background: var(--dim);
-    }
-
-    .mode-body { flex: 1; }
-    .mode-name { font-size: 13px; font-weight: 500; margin-bottom: 2px; }
-    .mode-desc { font-size: 11px; color: var(--muted); line-height: 1.5; }
-
-    .radio {
-      width: 14px; height: 14px;
-      border-radius: 50%;
-      border: 1px solid var(--dim);
-      flex-shrink: 0;
-      transition: border-color 0.2s, background 0.2s, box-shadow 0.2s;
-    }
-
-    .mode.sel-gamer  .radio { border-color: var(--red);    background: var(--red);    box-shadow: 0 0 8px rgba(239,68,68,0.5); }
-    .mode.sel-stable .radio { border-color: var(--green);  background: var(--green);  box-shadow: 0 0 8px rgba(34,197,94,0.5); }
-    .mode.sel-normal .radio { border-color: var(--accent); background: var(--accent); box-shadow: 0 0 8px rgba(59,130,246,0.5); }
-
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(3,1fr);
-      gap: 4px;
-    }
-
-    .grid.six-col { grid-template-columns: repeat(6,1fr); }
-
-    .cell {
-      border: 1px solid var(--border);
-      border-radius: 4px;
-      padding: 8px 4px;
-      text-align: center;
-      background: var(--surface);
-    }
-
-    .cell-lbl { font-size: 8px; color: var(--muted); letter-spacing: 0.05em; margin-bottom: 4px; }
-    .cell-val { font-size: 11px; font-weight: 500; }
-
-    .apply {
-      width: 100%;
-      padding: 13px;
-      background: var(--accent);
-      color: #fff;
-      border: none;
-      border-radius: 6px;
-      font-family: var(--font);
-      font-size: 12px;
-      font-weight: 500;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      cursor: pointer;
-      transition: opacity 0.2s, transform 0.15s;
-    }
-
-    .apply:hover:not(:disabled) { opacity: 0.88; }
-    .apply:active:not(:disabled) { transform: scale(0.99); }
-    .apply:disabled { opacity: 0.35; cursor: not-allowed; }
-    .apply.ok { background: var(--green); }
-
-    .dash { border: 1px solid var(--border); border-radius: 6px; padding: 14px; display: flex; flex-direction: column; gap: 12px; }
-
-    .dash-row { display: flex; flex-direction: column; gap: 5px; }
-    .dash-top { display: flex; align-items: baseline; justify-content: space-between; }
-    .dash-lbl { font-size: 10px; color: var(--muted); letter-spacing: 0.08em; text-transform: uppercase; }
-    .dash-val { font-size: 11px; color: var(--text); }
-
-    .bar-track { height: 6px; border-radius: 3px; background: var(--dim); overflow: hidden; }
-    .bar-fill { height: 100%; border-radius: 3px; transition: width 0.4s ease, background 0.4s ease; background: var(--accent); }
-    .bar-fill.warn { background: var(--amber); }
-    .bar-fill.danger { background: var(--red); }
-
-    .kill-box { border: 1px solid var(--border); border-radius: 6px; overflow: hidden; }
-    .kill-head { display: flex; align-items: center; justify-content: space-between; padding: 8px 12px; border-bottom: 1px solid var(--border); }
-    .kill-refresh { font-size: 10px; color: var(--accent); cursor: pointer; letter-spacing: 0.04em; }
-    #killLog { padding: 10px 12px; min-height: 48px; max-height: 130px; overflow-y: auto; }
-    .kill-line { display: flex; gap: 10px; font-size: 10px; line-height: 1.9; }
-    .kill-empty { font-size: 10px; color: var(--muted); }
-
-    .wl-box { border: 1px solid var(--border); border-radius: 6px; padding: 12px; display: flex; flex-direction: column; gap: 10px; }
-    .wl-add { display: flex; gap: 8px; }
-    .wl-input {
-      flex: 1;
-      background: var(--dim);
-      border: 1px solid var(--border);
-      border-radius: 5px;
-      color: var(--text);
-      font-family: var(--font);
-      font-size: 11px;
-      padding: 9px 10px;
-    }
-    .wl-input:focus { outline: none; border-color: var(--accent); }
-    .wl-add-btn {
-      padding: 9px 14px;
-      background: var(--accent);
-      color: #fff;
-      border: none;
-      border-radius: 5px;
-      font-family: var(--font);
-      font-size: 11px;
-      cursor: pointer;
-    }
-    .wl-add-btn:active { opacity: 0.7; }
-    .wl-list { display: flex; flex-direction: column; gap: 6px; max-height: 160px; overflow-y: auto; }
-    .wl-item {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      background: var(--dim);
-      border-radius: 5px;
-      padding: 8px 10px;
-      font-size: 10px;
-    }
-    .wl-item-name { color: var(--text); word-break: break-all; }
-    .wl-item-rm { color: var(--red); cursor: pointer; padding: 0 4px; font-size: 13px; }
-    .wl-empty { font-size: 10px; color: var(--muted); text-align: center; padding: 6px 0; }
-    .wl-hint { font-size: 9px; color: var(--muted); line-height: 1.5; }
-
-    .reset-btn {
-      width: 100%;
-      padding: 11px;
-      background: transparent;
-      color: var(--red);
-      border: 1px solid rgba(239,68,68,0.3);
-      border-radius: 6px;
-      font-family: var(--font);
-      font-size: 11px;
-      font-weight: 500;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      cursor: pointer;
-      transition: background 0.2s, opacity 0.2s;
-    }
-
-    .reset-btn:hover { background: rgba(239,68,68,0.08); }
-    .reset-btn:active { opacity: 0.7; }
-
-    .log-box { border: 1px solid var(--border); border-radius: 6px; overflow: hidden; }
-
-    .log-head {
-      display: flex; align-items: center; gap: 6px;
-      padding: 8px 12px;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .log-head-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--dim); }
-    .log-head-lbl { font-size: 10px; color: var(--muted); letter-spacing: 0.08em; text-transform: uppercase; }
-
-    #log {
-      padding: 10px 12px;
-      min-height: 72px;
-      max-height: 140px;
-      overflow-y: auto;
-    }
-
-    .log-line { display: flex; gap: 10px; font-size: 10px; line-height: 1.9; }
-    .lt { color: var(--dim); flex-shrink: 0; }
-    .lm { color: var(--muted); }
-    .lm.ok   { color: var(--green); }
-    .lm.err  { color: var(--red); }
-    .lm.warn { color: var(--amber); }
-
-    footer {
-      padding: 16px 20px;
-      border-top: 1px solid var(--border);
-      font-size: 10px;
-      color: var(--muted);
-      letter-spacing: 0.04em;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-  </style>
+:root{--hero-gradient:linear-gradient(128deg,#594177,#342647 58%,#211b32)}:root[data-theme="light"]{--bg:#fcf8f4;--surface:#f3e9ee;--raised:#e9dfe9;--chip:#e9d9ed;--ink:#332737;--muted:#665969;--line:#d5c5d3;--accent:#785095;--on-accent:#fff;--hero-gradient:linear-gradient(128deg,#715477,#61446f 60%,#4d3c62)}
+.hero{background:var(--hero-gradient);padding-bottom:28px}.hero h1,.hero .sub{position:relative;z-index:1}.hero h1{max-width:400px;min-height:2.1em}.hero .sub{max-width:440px;min-height:3em}.hero-next{position:absolute;z-index:2;right:20px;bottom:20px;border:1px solid #ffffff52;background:#ffffff21;color:#fff;display:flex;align-items:center;gap:4px;border-radius:999px;padding:7px 10px;font-weight:700;font-size:12px}.hero-next svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2}.hero-details{padding-right:74px}.theme-sun{display:block}.theme-moon{display:none}:root[data-theme="light"] .theme-sun{display:none}:root[data-theme="light"] .theme-moon{display:block}.metric-value{font-size:clamp(19px,3vw,26px);line-height:1.22;letter-spacing:-.04em;overflow-wrap:normal;word-break:normal;font-variant-numeric:tabular-nums}.meter span{transition:width .6s cubic-bezier(.22,1,.36,1)}.theme-wipe{position:fixed;z-index:99;inset:0;pointer-events:none;clip-path:circle(0 at var(--wipe-x) var(--wipe-y));background:var(--wipe-color);opacity:1}.theme-wipe.reveal{clip-path:circle(160vmax at var(--wipe-x) var(--wipe-y));transition:clip-path .7s cubic-bezier(.22,1,.36,1)}.theme-wipe.fade{opacity:0;transition:opacity .22s}.counter-unit{display:block;font-size:.56em;color:var(--muted);font-weight:650;white-space:nowrap;letter-spacing:0;margin-top:4px}.metric-number{display:block;white-space:nowrap}
+@media(max-width:620px){.hero h1{font-size:clamp(34px,10vw,56px)}.hero .sub{font-size:14px}.hero-details{margin-top:12px}.hero-next{bottom:15px}.metric-value{font-size:clamp(17px,5vw,24px)}}
+@media(prefers-reduced-motion:no-preference){.hero h1.phrase-out,.hero .sub.phrase-out{animation:phraseOut .24s ease both}.hero h1.phrase-in,.hero .sub.phrase-in{animation:phraseIn .46s cubic-bezier(.22,1,.36,1) both}@keyframes phraseOut{to{opacity:0;transform:translateY(-16px) scale(.98)}}@keyframes phraseIn{from{opacity:0;transform:translateY(26px) scale(.96)}to{opacity:1;transform:translateY(0) scale(1)}}.theme-sun,.theme-moon{transition:transform .45s cubic-bezier(.34,1.56,.64,1)}#themeBtn:active svg{transform:rotate(55deg) scale(.85)}}
+</style>
 </head>
-<body>
+<body><div class="shell"><header class="top"><div class="brand"><span class="mark" aria-hidden="true"><img src="icon.webp" alt="" width="48" height="48"></span><span>LMK Controller</span></div><div class="top-actions"><button id="themeBtn" class="icon-btn" aria-label="Toggle color theme" title="Toggle color theme"><svg viewBox="0 0 24 24" aria-hidden="true" class="theme-sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4m0-14.2-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg><svg viewBox="0 0 24 24" aria-hidden="true" class="theme-moon"><path d="M20.1 15.7A8.5 8.5 0 0 1 8.3 3.9 8.6 8.6 0 1 0 20.1 15.7Z"/></svg><span>Theme</span></button><button id="refreshBtn" class="icon-btn" aria-label="Refresh metrics" title="Refresh metrics"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2 6"/><path d="M20 4v7h-7"/></svg><span>Refresh</span></button></div></header>
+<main><section class="hero"><div class="eyebrow">Memory control · v1.5.0</div><h1 id="heroTitle" aria-live="off">Make room<br>to move.</h1><p class="sub" id="heroSubtitle">Tune memory behavior, then check what actually changed.</p><button id="nextPhrase" class="hero-next" aria-label="Next message" title="Next message"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg><span>Next</span></button><div class="hero-details"><span class="hero-pill" id="kernelBadge">Detecting device…</span><span class="hero-pill" id="activeBadge">Active: checking…</span></div></section>
 
-<header>
-  <div class="logo">
-    <div class="logo-mark">
-      <span></span><span></span>
-      <span></span><span></span>
-    </div>
-    LMK Controller
-  </div>
-  <span class="ver">v1.4.1</span>
-</header>
-
-<main>
-
-  <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
-    <div class="status" id="statusBar" style="flex:1;">
-      <div class="status-left">
-        <div class="dot green" id="dot"></div>
-        <span class="status-label">active mode</span>
-      </div>
-      <span class="status-value" id="statusVal">STABILITY</span>
-    </div>
-    <div class="kernel-badge" id="kernelBadge">
-      <div class="kb-dot"></div>
-      <span id="kernelLabel">detecting...</span>
-    </div>
-  </div>
-
-  <div>
-    <div class="label">Mode</div>
-    <div class="modes">
-      <div class="mode" id="card-gamer" onclick="pick('gamer')">
-        <div class="mode-ico">⚡</div>
-        <div class="mode-body">
-          <div class="mode-name">Performance</div>
-          <div class="mode-desc">Aggressive kills. Max RAM for the foreground app.</div>
-        </div>
-        <div class="radio" id="r-gamer"></div>
-      </div>
-      <div class="mode sel-stable" id="card-stable" onclick="pick('stable')">
-        <div class="mode-ico">🌿</div>
-        <div class="mode-body">
-          <div class="mode-name">Stability</div>
-          <div class="mode-desc">Balanced thresholds. Best for daily use and multitasking.</div>
-        </div>
-        <div class="radio" id="r-stable"></div>
-      </div>
-      <div class="mode" id="card-normal" onclick="pick('normal')">
-        <div class="mode-ico">🔵</div>
-        <div class="mode-body">
-          <div class="mode-name">Default</div>
-          <div class="mode-desc">Conservative thresholds. More apps kept in background.</div>
-        </div>
-        <div class="radio" id="r-normal"></div>
-      </div>
-    </div>
-  </div>
-
-  <div id="gridSection">
-    <div class="label" id="gridLabel">minfree thresholds (pages)</div>
-    <div class="grid six-col" id="grid">
-      <div class="cell"><div class="cell-lbl">FORE</div><div class="cell-val" id="v0">1024</div></div>
-      <div class="cell"><div class="cell-lbl">VIS</div><div class="cell-val" id="v1">2048</div></div>
-      <div class="cell"><div class="cell-lbl">SEC</div><div class="cell-val" id="v2">4096</div></div>
-      <div class="cell"><div class="cell-lbl">HID</div><div class="cell-val" id="v3">8192</div></div>
-      <div class="cell"><div class="cell-lbl">CONT</div><div class="cell-val" id="v4">12288</div></div>
-      <div class="cell"><div class="cell-lbl">EMPTY</div><div class="cell-val" id="v5">16384</div></div>
-    </div>
-  </div>
-
-  <button class="apply" id="applyBtn" onclick="applyMode()">Apply Settings</button>
-
-  <div>
-    <div class="label">System Dashboard</div>
-    <div class="dash">
-      <div class="dash-row">
-        <div class="dash-top">
-          <span class="dash-lbl">RAM</span>
-          <span class="dash-val" id="ramVal">-- / --</span>
-        </div>
-        <div class="bar-track"><div class="bar-fill" id="ramBar" style="width:0%"></div></div>
-      </div>
-      <div class="dash-row">
-        <div class="dash-top">
-          <span class="dash-lbl">ZRAM</span>
-          <span class="dash-val" id="zramVal">-- / --</span>
-        </div>
-        <div class="bar-track"><div class="bar-fill" id="zramBar" style="width:0%"></div></div>
-      </div>
-      <div class="dash-row">
-        <div class="dash-top">
-          <span class="dash-lbl">Swappiness</span>
-          <span class="dash-val" id="swapVal">--</span>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <div>
-    <div class="label">Recent LMK Kills</div>
-    <div class="kill-box">
-      <div class="kill-head">
-        <span class="log-head-lbl">logcat | grep lmkd</span>
-        <span class="kill-refresh" onclick="refreshKills()">refresh</span>
-      </div>
-      <div id="killLog"><div class="kill-empty">No kills detected yet.</div></div>
-    </div>
-  </div>
-
-  <div>
-    <div class="label">Whitelist (never kill)</div>
-    <div class="wl-box">
-      <div class="wl-add">
-        <input class="wl-input" id="wlInput" type="text" placeholder="com.example.package" autocapitalize="none" autocorrect="off"/>
-        <button class="wl-add-btn" onclick="addWhitelistPackage()">Add</button>
-      </div>
-      <div class="wl-list" id="wlList"></div>
-      <div class="wl-hint">Protected apps get oom_score_adj -1000 re-applied every ~20s by a background monitor. Takes effect without reboot.</div>
-    </div>
-  </div>
-
-  <button class="reset-btn" id="resetBtn" onclick="resetToStock()">Reset to Stock</button>
-
-  <div class="log-box">
-    <div class="log-head">
-      <div class="log-head-dot"></div>
-      <span class="log-head-lbl">Shell Output</span>
-    </div>
-    <div id="log">
-      <div class="log-line">
-        <span class="lt">00:00:00</span>
-        <span class="lm ok">Module initialised — boot script applied.</span>
-      </div>
-    </div>
-  </div>
-
-</main>
-
-<footer>
-  <span>LMK Controller / Low Memory Killer Optimizer</span>
-  <span>by ferrdishx</span>
-</footer>
-
+<div class="tabs" role="tablist" aria-label="Sections"><span class="tab-indicator" aria-hidden="true"></span><button class="tab" role="tab" id="tab-home" aria-controls="panel-home" aria-selected="true">Overview</button><button class="tab" role="tab" id="tab-insights" aria-controls="panel-insights" aria-selected="false">Insights</button><button class="tab" role="tab" id="tab-tools" aria-controls="panel-tools" aria-selected="false">Tools</button></div>
+<div class="panel sections" role="tabpanel" id="panel-home" aria-labelledby="tab-home"><section class="section"><div class="section-head"><div><div class="eyebrow">01 · Adjust</div><h2>Choose a profile</h2></div></div><div class="profiles" id="profiles"><button class="profile" data-mode="gamer" aria-pressed="false"><span class="profile-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m13 2-9 11h7l-1 9 10-12h-7l0-8Z"/></svg></span><span class="profile-title">Performance</span><span class="profile-desc">Favors the foreground app. Background apps may reload sooner.</span></button><button class="profile" data-mode="stable" aria-pressed="true"><span class="profile-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/><circle cx="9" cy="6" r="2" fill="var(--surface)"/><circle cx="15" cy="12" r="2" fill="var(--surface)"/><circle cx="11" cy="18" r="2" fill="var(--surface)"/></svg></span><span class="profile-title">Balanced</span><span class="profile-desc">A middle ground for everyday use and app switching.</span></button><button class="profile" data-mode="normal" aria-pressed="false"><span class="profile-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4" width="11" height="11" rx="2.5"/><rect x="9.5" y="10" width="11" height="11" rx="2.5"/></svg></span><span class="profile-title">Multitasking</span><span class="profile-desc">Keeps more cached apps, depending on available memory.</span></button></div><div class="action-row"><button id="applyBtn" class="primary">Apply profile</button><span class="status-text" id="applyStatus" role="status">Select a profile to see its settings.</span></div></section><section class="section"><div class="section-head"><div><div class="eyebrow">02 · Observe</div><h2>Memory now</h2></div></div><div class="metrics"><div class="metric"><div class="metric-name">RAM in use</div><div class="metric-value" id="ramVal">—</div><div class="meter"><span id="ramBar"></span></div><div class="hint" id="ramIssue" role="status"></div></div><div class="metric"><div class="metric-name">ZRAM data</div><div class="metric-value" id="zramVal">—</div><div class="meter"><span id="zramBar"></span></div></div><div class="metric"><div class="metric-name">Swappiness</div><div class="metric-value" id="swapVal">—</div><div class="hint">Current kernel value</div></div></div><p class="hint">RAM use is estimated from MemAvailable. Insights shows pressure, compression and the values applied on your device.</p></section></div>
+<div class="panel sections" role="tabpanel" id="panel-insights" aria-labelledby="tab-insights" hidden>
+<section class="section"><div class="section-head"><h2>Device health</h2><button class="tonal" id="diagRefresh">Refresh</button></div><p class="hint">Live values from your device. PSI is the recent share of time processes waited for memory.</p><div class="metrics diagnostic-grid"><div class="metric"><div class="metric-name">Memory pressure · some</div><div class="metric-value" id="psiSome">—</div><div class="hint">10 second average</div></div><div class="metric"><div class="metric-name">Memory pressure · full</div><div class="metric-value" id="psiFull">—</div><div class="hint">10 second average</div></div><div class="metric"><div class="metric-name">ZRAM compression</div><div class="metric-value" id="zramRatio">—</div><div class="hint" id="zramAlgorithm">Algorithm unavailable</div></div></div><div id="deviceDetails"></div></section>
+<section class="section"><div class="section-head"><h2>Compare snapshots</h2></div><p class="hint">Save a reference before changing profiles. Reopen Insights after using the device to compare readings. Changes may also come from your apps and workload.</p><div class="action-row"><button class="tonal" id="saveBaseline">Save current state</button><button class="outline" id="compareRefresh">Compare now</button></div><div id="comparison" class="comparison hint">No reference saved yet.</div></section><section class="section"><div class="section-head"><h2>Profile details</h2></div><p class="hint">Values depend on the detected kernel and RAM tier. Read back the actual values after applying.</p><div id="details"></div></section><section class="section"><div class="section-head"><h2>Recent memory kills</h2><button class="tonal" id="killsRefresh">Refresh</button></div><div class="code" id="killLog">Open on a rooted device to view logs.</div></section><section class="section"><div class="section-head"><h2>Service log</h2><button class="tonal" id="serviceRefresh">Refresh</button></div><div class="code" id="serviceLog">No log loaded.</div></section></div>
+<div class="panel sections" role="tabpanel" id="panel-tools" aria-labelledby="tab-tools" hidden><section class="section"><div class="section-head"><h2>Protected apps</h2></div><p class="hint">Advanced: pins a matching process to oom_score_adj −1000. This can increase memory pressure. Only add apps you trust, and test carefully.</p><div class="input-row" style="margin-top:17px"><input id="packageInput" aria-label="Android package name" placeholder="com.example.app" autocapitalize="none" autocorrect="off"><button id="packageAdd" class="tonal">Add</button></div><div class="list" id="packageList"><p class="hint">No apps added.</p></div></section><section class="section"><h2>Restore original state</h2><p class="hint">Restores values saved when the module was installed and stops reapplying a profile at boot. Requires an original snapshot.</p><div class="action-row"><button id="resetBtn" class="outline danger">Restore original values</button></div></section></div>
+</main><footer class="footer">LMK Controller · by ferrdishx</footer></div><div class="feedback" id="feedback" role="status" aria-live="polite"></div>
 <script>
-  const MODES = {
-    gamer:  { label: 'PERFORMANCE', dot: 'red',   status: 'active-red'   },
-    stable: { label: 'STABILITY',   dot: 'green',  status: 'active-green' },
-    normal: { label: 'DEFAULT',     dot: 'blue',   status: 'active-blue'  },
-  };
-
-  const MINFREE_VALUES = {
-    gamer:  [1024, 2048, 4096, 6144, 8192, 10240],
-    stable: [1024, 2048, 4096, 8192, 12288, 16384],
-    normal: [4096, 5120, 6144, 7168, 8192, 9216],
-  };
-
-  const PSI_VALUES = {
-    gamer:  { partial: 50,  complete: 400, thrashing: 30,  swap_max: 80,  heaviest: 'true'  },
-    stable: { partial: 70,  complete: 500, thrashing: 100, swap_max: 90,  heaviest: 'false' },
-    normal: { partial: 100, complete: 700, thrashing: 100, swap_max: 95,  heaviest: 'true'  },
-  };
-
-  const CONFIG = '/data/adb/modules/lmk_controller_feerd/lmk_mode';
-  const LMK_NODE = '/sys/module/lowmemorykiller/parameters/minfree';
-  const PSI_NODE = '/proc/pressure/memory';
-  const WHITELIST_FILE = '/data/adb/modules/lmk_controller_feerd/whitelist';
-
-  let current  = 'stable';
-  let kernelType = 'unknown'; // 'psi_lmkd' | 'legacy_lmkd' | 'classic_lmk'
-
-  const now = () => new Date().toTimeString().slice(0, 8);
-
-  function log(msg, cls = '') {
-    const el = document.getElementById('log');
-    const ln = document.createElement('div');
-    ln.className = 'log-line';
-    ln.innerHTML = `<span class="lt">${now()}</span><span class="lm ${cls}">${msg}</span>`;
-    el.appendChild(ln);
-    el.scrollTop = el.scrollHeight;
-  }
-
-  function exec(cmd) {
-    if (typeof ksu !== 'undefined' && ksu.exec) return ksu.exec(cmd).trim();
-    return '';
-  }
-
-  function updateGrid(mode) {
-    const gridLabel = document.getElementById('gridLabel');
-    const grid      = document.getElementById('grid');
-
-    if (kernelType === 'psi_lmkd') {
-      const p = PSI_VALUES[mode];
-      gridLabel.textContent = 'psi stall thresholds (ms) + limits';
-      grid.className = 'grid';
-      grid.innerHTML = `
-        <div class="cell"><div class="cell-lbl">PARTIAL</div><div class="cell-val">${p.partial}</div></div>
-        <div class="cell"><div class="cell-lbl">COMPLETE</div><div class="cell-val">${p.complete}</div></div>
-        <div class="cell"><div class="cell-lbl">THRASH%</div><div class="cell-val">${p.thrashing}</div></div>
-        <div class="cell"><div class="cell-lbl">SWAP MAX</div><div class="cell-val">${p.swap_max}%</div></div>
-        <div class="cell"><div class="cell-lbl">KILL HVY</div><div class="cell-val">${p.heaviest}</div></div>
-        <div class="cell"><div class="cell-lbl">BACKEND</div><div class="cell-val" style="color:var(--green)">PSI</div></div>`;
-    } else if (kernelType === 'legacy_lmkd') {
-      gridLabel.textContent = 'lmkd props (adj pressure levels)';
-      grid.className = 'grid';
-      const lmkd = {
-        gamer:  { low: 0,    med: 200, crit: 100 },
-        stable: { low: 1001, med: 900, crit: 800  },
-        normal: { low: 1001, med: 800, crit: 0    },
-      }[mode];
-      grid.innerHTML = `
-        <div class="cell"><div class="cell-lbl">LOW</div><div class="cell-val">${lmkd.low}</div></div>
-        <div class="cell"><div class="cell-lbl">MEDIUM</div><div class="cell-val">${lmkd.med}</div></div>
-        <div class="cell"><div class="cell-lbl">CRITICAL</div><div class="cell-val">${lmkd.crit}</div></div>`;
-    } else {
-      gridLabel.textContent = 'minfree thresholds (pages)';
-      grid.className = 'grid six-col';
-      const vals = MINFREE_VALUES[mode];
-      const labels = ['FORE','VIS','SEC','HID','CONT','EMPTY'];
-      grid.innerHTML = vals.map((v, i) =>
-        `<div class="cell"><div class="cell-lbl">${labels[i]}</div><div class="cell-val">${v}</div></div>`
-      ).join('');
-    }
-  }
-
-  function pick(mode) {
-    if (mode === current) return;
-    current = mode;
-    const m = MODES[mode];
-
-    ['gamer','stable','normal'].forEach(k => {
-      document.getElementById('card-' + k).className = 'mode';
-    });
-
-    document.getElementById('card-' + mode).className = 'mode sel-' + mode;
-    document.getElementById('dot').className = 'dot ' + m.dot;
-    document.getElementById('statusVal').textContent = m.label;
-    document.getElementById('statusBar').className = 'status ' + m.status;
-
-    updateGrid(mode);
-    log('Mode selected \u2192 ' + m.label);
-  }
-
-  function buildApplyCmd(mode) {
-    if (kernelType === 'psi_lmkd') {
-      const p = PSI_VALUES[mode];
-      return [
-        `resetprop ro.lmk.use_psi true`,
-        `resetprop ro.lmk.use_minfree_levels false`,
-        `resetprop ro.lmk.psi_partial_stall_ms ${p.partial}`,
-        `resetprop ro.lmk.psi_complete_stall_ms ${p.complete}`,
-        `resetprop ro.lmk.kill_heaviest_task ${p.heaviest}`,
-        `resetprop ro.lmk.thrashing_limit ${p.thrashing}`,
-        `resetprop ro.lmk.swap_util_max ${p.swap_max}`,
-        `resetprop lmkd.reinit 1 2>/dev/null || kill -HUP $(pidof lmkd) 2>/dev/null || (stop lmkd && sleep 1 && start lmkd)`,
-        `echo ${mode} > ${CONFIG}`,
-      ].join(' && ');
-
-    } else if (kernelType === 'legacy_lmkd') {
-      const lmkd = {
-        gamer:  `resetprop ro.lmk.low 0 && resetprop ro.lmk.medium 200 && resetprop ro.lmk.critical 100 && resetprop ro.lmk.kill_heaviest_task true && resetprop ro.lmk.thrashing_limit 30 && resetprop ro.lmk.use_minfree_levels false`,
-        stable: `resetprop ro.lmk.low 1001 && resetprop ro.lmk.medium 900 && resetprop ro.lmk.critical 800 && resetprop ro.lmk.kill_heaviest_task false && resetprop ro.lmk.thrashing_limit 100 && resetprop ro.lmk.use_minfree_levels false`,
-        normal: `resetprop ro.lmk.low 1001 && resetprop ro.lmk.medium 800 && resetprop ro.lmk.critical 0 && resetprop ro.lmk.kill_heaviest_task true && resetprop ro.lmk.thrashing_limit 100 && resetprop ro.lmk.use_minfree_levels false`,
-      }[mode];
-      return `${lmkd} && (resetprop lmkd.reinit 1 2>/dev/null || kill -HUP $(pidof lmkd) 2>/dev/null || (stop lmkd && sleep 1 && start lmkd)) && echo ${mode} > ${CONFIG}`;
-
-    } else {
-      const vals = MINFREE_VALUES[mode].join(',');
-      return `echo ${vals} > ${LMK_NODE} && echo ${mode} > ${CONFIG}`;
-    }
-  }
-
-  function applyMode() {
-    const btn = document.getElementById('applyBtn');
-    btn.disabled = true;
-    btn.textContent = 'Applying...';
-    log('Executing ' + kernelType + ' commands...', 'warn');
-
-    const cmd = `su -c '${buildApplyCmd(current)}'`;
-
-    if (typeof ksu !== 'undefined' && ksu.exec) {
-      try {
-        ksu.exec(cmd);
-        log('Applied. Will persist on reboot.', 'ok');
-        btn.textContent = 'Applied';
-        btn.classList.add('ok');
-        setTimeout(() => { btn.classList.remove('ok'); btn.disabled = false; btn.textContent = 'Apply Settings'; }, 1800);
-      } catch (err) {
-        log('Error: ' + err.message, 'err');
-        btn.disabled = false;
-        btn.textContent = 'Apply Settings';
-      }
-    } else {
-      setTimeout(() => {
-        log('Applied (dev preview) \u2014 ' + MODES[current].label, 'ok');
-        btn.textContent = 'Applied';
-        btn.classList.add('ok');
-        setTimeout(() => { btn.classList.remove('ok'); btn.disabled = false; btn.textContent = 'Apply Settings'; }, 1800);
-      }, 600);
-    }
-  }
-
-  function barClass(pct) {
-    if (pct >= 85) return 'bar-fill danger';
-    if (pct >= 60) return 'bar-fill warn';
-    return 'bar-fill';
-  }
-
-  function refreshDashboard() {
-    if (typeof ksu === 'undefined' || !ksu.exec) {
-      if (!window._ksuWarnLogged) {
-        log('ksu bridge not found (dev preview mode?)', 'warn');
-        window._ksuWarnLogged = true;
-      }
-      return;
-    }
-
-    try {
-      const totalRaw = exec("awk '/^MemTotal:/{print $2}' /proc/meminfo");
-      const availRaw = exec("awk '/^MemAvailable:/{print $2}' /proc/meminfo");
-
-      if (totalRaw && availRaw && /^\d+$/.test(totalRaw) && /^\d+$/.test(availRaw)) {
-        const totalMB = Math.round(parseInt(totalRaw) / 1024);
-        const availMB = Math.round(parseInt(availRaw) / 1024);
-        const usedMB = totalMB - availMB;
-        const pct = Math.round((usedMB / totalMB) * 100);
-
-        document.getElementById('ramVal').textContent = `${usedMB}MB / ${totalMB}MB`;
-        const ramBar = document.getElementById('ramBar');
-        ramBar.style.width = pct + '%';
-        ramBar.className = barClass(pct);
-      } else {
-        document.getElementById('ramVal').textContent = 'read error';
-        if (!window._ramErrLogged) {
-          log(`RAM parse failed, got total="${totalRaw}" avail="${availRaw}"`, 'err');
-          window._ramErrLogged = true;
-        }
-      }
-    } catch (e) {
-      document.getElementById('ramVal').textContent = 'read error';
-      if (!window._ramErrLogged) {
-        log(`RAM exec threw: ${e.message}`, 'err');
-        window._ramErrLogged = true;
-      }
-    }
-
-    try {
-      const zramTotal = exec("cat /sys/block/zram0/disksize 2>/dev/null");
-      const zramUsed = exec("cat /sys/block/zram0/mem_used_total 2>/dev/null");
-
-      if (zramTotal && zramUsed && zramTotal !== '0') {
-        const totalMB = Math.round(parseInt(zramTotal) / 1024 / 1024);
-        const usedMB = Math.round(parseInt(zramUsed) / 1024 / 1024);
-        const pct = totalMB > 0 ? Math.round((usedMB / totalMB) * 100) : 0;
-
-        document.getElementById('zramVal').textContent = `${usedMB}MB / ${totalMB}MB`;
-        const zramBar = document.getElementById('zramBar');
-        zramBar.style.width = pct + '%';
-        zramBar.className = barClass(pct);
-      } else {
-        document.getElementById('zramVal').textContent = 'unavailable';
-      }
-    } catch (e) {}
-
-    try {
-      const swap = exec("cat /proc/sys/vm/swappiness 2>/dev/null");
-      document.getElementById('swapVal').textContent = swap || '--';
-    } catch (e) {}
-  }
-
-  function refreshKills() {
-    if (typeof ksu === 'undefined' || !ksu.exec) return;
-
-    const box = document.getElementById('killLog');
-    try {
-      const raw = exec("logcat -d -t 300 | grep -i lmkd | grep \"Kill '\" | tail -n 15");
-
-      if (!raw || raw.trim() === '') {
-        box.innerHTML = '<div class="kill-empty">No kills detected yet.</div>';
-        return;
-      }
-
-      const lines = raw.trim().split('\n').slice(-15).reverse();
-      box.innerHTML = lines.map(l => {
-        const escaped = l.replace(/</g, '&lt;').replace(/>/g, '&gt;');
-        return `<div class="kill-line"><span class="lm err">${escaped}</span></div>`;
-      }).join('');
-    } catch (e) {
-      box.innerHTML = '<div class="kill-empty">Unable to read logcat.</div>';
-    }
-  }
-
-  let whitelist = [];
-
-  function loadWhitelist() {
-    whitelist = [];
-    try {
-      const countRaw = exec(`wc -l < ${WHITELIST_FILE} 2>/dev/null`);
-      const count = parseInt(countRaw) || 0;
-
-      for (let i = 1; i <= count; i++) {
-        const line = exec(`sed -n '${i}p' ${WHITELIST_FILE} 2>/dev/null`).trim();
-        if (line && !line.startsWith('#')) whitelist.push(line);
-      }
-    } catch (e) {
-      whitelist = [];
-      log(`Whitelist load failed: ${e.message}`, 'err');
-    }
-    renderWhitelist();
-  }
-
-  function renderWhitelist() {
-    const el = document.getElementById('wlList');
-    if (whitelist.length === 0) {
-      el.innerHTML = '<div class="wl-empty">No apps whitelisted yet.</div>';
-      return;
-    }
-    el.innerHTML = whitelist.map(pkg => {
-      const escaped = pkg.replace(/</g, '&lt;').replace(/>/g, '&gt;');
-      return `<div class="wl-item"><span class="wl-item-name">${escaped}</span><span class="wl-item-rm" onclick="removeWhitelistPackage('${escaped}')">✕</span></div>`;
-    }).join('');
-  }
-
-  function persistWhitelist() {
-    const content = whitelist.join('\n');
-    exec(`cat > ${WHITELIST_FILE} << 'LMKEOF'\n${content}\nLMKEOF`);
-  }
-
-  function addWhitelistPackage() {
-    const input = document.getElementById('wlInput');
-    const addBtn = document.querySelector('.wl-add-btn');
-    const pkg = input.value.trim();
-
-    if (!pkg) return;
-    if (!/^[a-zA-Z0-9_.]+$/.test(pkg)) {
-      log(`Invalid package name: ${pkg}`, 'err');
-      return;
-    }
-    if (whitelist.includes(pkg)) {
-      log(`${pkg} already whitelisted`, 'warn');
-      return;
-    }
-
-    addBtn.disabled = true;
-    addBtn.textContent = '...';
-
-    let installed = false;
-    try {
-      const result = exec(`pm path ${pkg} 2>/dev/null`);
-      installed = result && result.startsWith('package:');
-    } catch (e) {
-      installed = false;
-    }
-
-    addBtn.disabled = false;
-    addBtn.textContent = 'Add';
-
-    if (!installed) {
-      log(`${pkg} not found on this device`, 'err');
-      return;
-    }
-
-    whitelist.push(pkg);
-    persistWhitelist();
-    renderWhitelist();
-    input.value = '';
-    log(`Whitelisted: ${pkg}`, 'ok');
-  }
-
-  function removeWhitelistPackage(pkg) {
-    whitelist = whitelist.filter(p => p !== pkg);
-    persistWhitelist();
-    renderWhitelist();
-    log(`Removed from whitelist: ${pkg}`, 'warn');
-  }
-
-  function resetToStock() {
-    const btn = document.getElementById('resetBtn');
-    if (!confirm('Reset LMK Controller to stock system values? This clears your saved mode.')) return;
-
-    btn.disabled = true;
-    btn.textContent = 'Resetting...';
-
-    const cmd = kernelType === 'psi_lmkd'
-      ? `resetprop --delete ro.lmk.use_psi; resetprop --delete ro.lmk.low; resetprop --delete ro.lmk.medium; resetprop --delete ro.lmk.critical; resetprop --delete ro.lmk.kill_heaviest_task; resetprop --delete ro.lmk.thrashing_limit; resetprop --delete ro.lmk.swap_util_max; resetprop --delete ro.lmk.psi_partial_stall_ms; resetprop --delete ro.lmk.psi_complete_stall_ms; echo 60 > /proc/sys/vm/swappiness; rm -f ${CONFIG}; resetprop lmkd.reinit 1 2>/dev/null || kill -HUP $(pidof lmkd) 2>/dev/null`
-      : kernelType === 'legacy_lmkd'
-      ? `resetprop --delete ro.lmk.low; resetprop --delete ro.lmk.medium; resetprop --delete ro.lmk.critical; resetprop --delete ro.lmk.kill_heaviest_task; resetprop --delete ro.lmk.thrashing_limit; echo 60 > /proc/sys/vm/swappiness; rm -f ${CONFIG}; kill -HUP $(pidof lmkd) 2>/dev/null`
-      : `echo 4096,5120,6144,7168,8192,9216 > ${LMK_NODE}; echo 60 > /proc/sys/vm/swappiness; rm -f ${CONFIG}`;
-
-    const full = `su -c '${cmd}'`;
-
-    if (typeof ksu !== 'undefined' && ksu.exec) {
-      try {
-        ksu.exec(full);
-        log('Reset to stock values complete.', 'warn');
-        setTimeout(() => location.reload(), 1200);
-      } catch (err) {
-        log('Reset error: ' + err.message, 'err');
-        btn.disabled = false;
-        btn.textContent = 'Reset to Stock';
-      }
-    } else {
-      log('Reset (dev preview) — no ksu bridge.', 'warn');
-      btn.disabled = false;
-      btn.textContent = 'Reset to Stock';
-    }
-  }
-
-  function updateKernelBadge(type) {
-    const badge = document.getElementById('kernelBadge');
-    const label = document.getElementById('kernelLabel');
-    if (type === 'psi_lmkd') {
-      badge.className = 'kernel-badge psi';
-      label.textContent = 'PSI';
-    } else if (type === 'legacy_lmkd') {
-      badge.className = 'kernel-badge legacy';
-      label.textContent = 'LMKD';
-    } else {
-      badge.className = 'kernel-badge classic';
-      label.textContent = 'classic';
-    }
-  }
-
-  function init() {
-    if (typeof ksu !== 'undefined' && ksu.exec) {
-      try {
-        const hasClassic = exec(`ls ${LMK_NODE} 2>/dev/null`);
-        const hasPSI     = exec(`ls ${PSI_NODE} 2>/dev/null`);
-
-        if (hasClassic !== '') {
-          kernelType = 'classic_lmk';
-        } else if (hasPSI !== '') {
-          kernelType = 'psi_lmkd';
-        } else {
-          kernelType = 'legacy_lmkd';
-        }
-      } catch (e) {
-        kernelType = 'unknown';
-      }
-
-      log('Kernel type: ' + kernelType, 'ok');
-
-      try {
-        const saved = exec(`cat ${CONFIG} 2>/dev/null`);
-        if (['gamer','stable','normal'].includes(saved) && saved !== current) {
-          pick(saved);
-          log('Restored \u2192 ' + MODES[saved].label, 'ok');
-        } else {
-          updateGrid(current);
-        }
-      } catch (e) {
-        updateGrid(current);
-      }
-    } else {
-      kernelType = 'classic_lmk';
-      updateGrid(current);
-    }
-
-    updateKernelBadge(kernelType);
-    refreshDashboard();
-    refreshKills();
-    loadWhitelist();
-    setInterval(refreshDashboard, 5000);
-
-    const wlInput = document.getElementById('wlInput');
-    if (wlInput) {
-      wlInput.addEventListener('keydown', (e) => {
-        if (e.key === 'Enter') addWhitelistPackage();
-      });
-    }
-  }
-
-  window.addEventListener('DOMContentLoaded', init);
-</script>
-
-</body>
-</html>
+'use strict';
+const BASE='/data/adb/modules/lmk_controller_feerd';
+const labels={gamer:'Performance',stable:'Balanced',normal:'Multitasking'};
+let selected='stable',active=null,kernel='unknown',pending=false,noticeTimer;
+const $=id=>document.getElementById(id);
+const bridge=()=>typeof window.ksu!=='undefined'&&typeof window.ksu.exec==='function';
+function parseResult(raw){if(raw&&typeof raw==='object'){return {code:Number(raw.errno??raw.exitCode??raw.code??0),out:String(raw.stdout??raw.output??''),err:String(raw.stderr??'')};}return {code:0,out:String(raw??''),err:''};}
+async function run(command){if(!bridge())throw Error('Root bridge unavailable. Open this page in a compatible module manager.');let raw=await Promise.resolve(window.ksu.exec(command));let r=parseResult(raw);if(r.code!==0)throw Error(r.err||r.out||`Command failed (${r.code})`);return r.out.trim();}
+async function call(action){const out=await run(`sh ${BASE}/controller.sh ${action} 2>&1; result=$?; echo __LMK_EXIT__:$result`);const match=out.match(/__LMK_EXIT__:(\d+)\s*$/);if(!match||Number(match[1])!==0)throw Error(out.replace(/__LMK_EXIT__:\d+\s*$/,'').trim()||'Operation failed');return out.replace(/__LMK_EXIT__:\d+\s*$/,'').trim();}
+function notice(message){$('feedback').textContent=message;$('feedback').classList.add('show');clearTimeout(noticeTimer);noticeTimer=setTimeout(()=>$('feedback').classList.remove('show'),4200)}
+function pick(mode){selected=mode;const selectedCard=document.querySelector(`[data-mode=\"${mode}\"]`);if(selectedCard){selectedCard.classList.remove('selected-pulse');void selectedCard.offsetWidth;selectedCard.classList.add('selected-pulse');setTimeout(()=>selectedCard.classList.remove('selected-pulse'),600)}document.querySelectorAll('.profile').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===mode)));$('applyStatus').textContent=active===mode?'This profile is saved on this device.':`${labels[mode]} selected. Tap Apply profile to save.`;renderDetails()}
+function setActiveBadge(value){const badge=$('activeBadge');if(badge.textContent===value)return;badge.replaceChildren();const inner=document.createElement('span');inner.className='status-inner';inner.textContent=value;badge.append(inner);badge.classList.remove('status-pulse');void badge.offsetWidth;badge.classList.add('status-pulse');setTimeout(()=>badge.classList.remove('status-pulse'),600)}
+function row(key,val){const el=document.createElement('div');el.className='row';const a=document.createElement('span'),b=document.createElement('span');a.textContent=key;b.textContent=val;el.append(a,b);return el}
+function renderDetails(){const box=$('details');box.replaceChildren();box.append(row('Selected profile',labels[selected]),row('Detected backend',kernel==='classic_lmk'?'Classic LMK':kernel==='psi_lmkd'?'LMKD with PSI':kernel==='legacy_lmkd'?'Legacy LMKD':'Unavailable'),row('Saved profile',active?labels[active]:'None'));box.append(row('Live configuration','See Device health above'))}
+function busy(value){pending=value;$('applyBtn').disabled=value;$('resetBtn').disabled=value;$('packageAdd').disabled=value}
+async function apply(){if(pending)return;busy(true);$('applyStatus').textContent='Applying and verifying…';try{const msg=await call(`apply ${selected}`);active=selected;await refresh();$('applyBtn').classList.add('applied');setTimeout(()=>$('applyBtn').classList.remove('applied'),600);$('applyStatus').textContent=`${labels[selected]} saved for next boot.`;notice(msg||'Profile applied')}catch(e){$('applyStatus').textContent=`Could not apply: ${e.message}`;notice('Apply failed. Check Insights → Service log.')}finally{busy(false)}}
+async function restore(){if(pending||!confirm('Restore the original values saved at installation and stop applying a profile at boot?'))return;busy(true);try{await call('restore');active=null;await refresh();notice('Original values restored')}catch(e){notice(`Restore failed: ${e.message}`)}finally{busy(false)}}
+function meter(id,value,total){$(id).style.width=total>0?`${Math.min(100,Math.max(0,100*value/total))}%`:'0%'}
+function memValue(raw,key){const match=raw.match(new RegExp('^'+key+':\\s*(\\d+)','m'));return match?Number(match[1]):NaN}
+async function metrics(){
+ if(!bridge())return;
+ try{
+   const raw=await run(`sh ${BASE}/controller.sh ram`);
+   const parts=raw.match(/^(\d+)\s+(\d+)$/);
+   if(!parts)throw Error(`Invalid RAM response: ${raw.slice(0,80)}`);
+   const total=Number(parts[1]),available=Number(parts[2]);
+   if(total>0&&available>=0&&available<=total){
+     const used=total-available;
+     animateCounter('ramVal',Math.round(used/1024),Math.round(total/1024));
+     meter('ramBar',used,total);$('ramIssue').textContent='';
+   }else throw Error('Invalid RAM counters');
+ }catch(e){$('ramVal').textContent='Read error';$('ramIssue').textContent=e.message;meter('ramBar',0,1);$('ramVal').title=e.message}
+ try{
+   const size=Number(await run('cat /sys/block/zram0/disksize'));
+   const raw=await run('cat /sys/block/zram0/mm_stat');
+   const values=raw.split(/\s+/).map(Number);
+   const data=values[0],physical=values[2];
+   if(size>0&&Number.isFinite(data)&&Number.isFinite(physical)){
+     animateCounter('zramVal',Math.round(data/1048576),Math.round(size/1048576));
+     $('zramVal').title=`Physical RAM used by compression: ${Math.round(physical/1048576)} MB`;
+     meter('zramBar',data,size);
+   }else throw Error('Invalid ZRAM counters');
+ }catch(e){$('zramVal').textContent='Read error';$('zramVal').title=e.message;meter('zramBar',0,1)}
+ try{const swap=await run('cat /proc/sys/vm/swappiness');$('swapVal').textContent=swap||'Unavailable'}catch(e){$('swapVal').textContent='Unavailable'}
+}
+async function refresh(){if(!bridge()){$('kernelBadge').textContent='Preview · no root bridge';$('activeBadge').textContent='Actions unavailable';$('applyBtn').disabled=true;$('resetBtn').disabled=true;renderDetails();return}try{const out=await run('if [ -f /sys/module/lowmemorykiller/parameters/minfree ]; then echo classic_lmk; elif [ -f /proc/pressure/memory ]; then echo psi_lmkd; else echo legacy_lmkd; fi');kernel=out.trim();const saved=await run(`cat ${BASE}/lmk_mode 2>/dev/null`);active=labels[saved]?saved:null;if(active)pick(active);$('kernelBadge').textContent=kernel==='classic_lmk'?'Classic LMK':kernel==='psi_lmkd'?'PSI · LMKD':'Legacy LMKD';setActiveBadge(active?`Saved: ${labels[active]}`:'No profile saved');renderDetails();await metrics()}catch(e){$('kernelBadge').textContent='Device read failed';notice(e.message)}}
+async function logs(){if(!bridge())return;try{$('killLog').textContent=(await run("logcat -d -t 250 | grep -i lmkd | grep -i kill | tail -n 8 | tr '\\n' '\\036'")).replace(/\u001e/g,'\n')||'No recent kills found.'}catch(e){$('killLog').textContent='Cannot read logcat.'}try{$('serviceLog').textContent=(await run("tail -n 12 /data/adb/lmk_controller/service.log 2>/dev/null | tr '\\n' '\\036'")).replace(/\u001e/g,'\n')||'No service log yet.'}catch(e){$('serviceLog').textContent='Cannot read service log.'}}
+const VALID=/^[A-Za-z][A-Za-z0-9_]*(\.[A-Za-z][A-Za-z0-9_]*)+$/;
+let packages=[],newPackage=null;
+function renderPackages(){const box=$('packageList');box.replaceChildren();if(!packages.length){const p=document.createElement('p');p.className='hint';p.textContent='No apps added.';box.append(p)}for(const pkg of packages){const item=document.createElement('div');item.className='list-item';const name=document.createElement('span');name.textContent=pkg;const button=document.createElement('button');button.className='tonal';button.textContent='Remove';button.setAttribute('aria-label',`Remove ${pkg}`);button.addEventListener('click',()=>removePackage(pkg));item.append(name,button);if(pkg===newPackage){item.classList.add('new-item');setTimeout(()=>item.classList.remove('new-item'),350)}box.append(item)}newPackage=null}
+async function loadPackages(){if(!bridge())return;try{const raw=await run(`sh ${BASE}/controller.sh whitelist-read`);packages=raw.split('|').filter(p=>VALID.test(p));renderPackages()}catch(e){notice('Cannot read protected apps')}}
+async function savePackages(next){const content=next.join('\n');const command=`printf '%s\\n' '${content}' > ${BASE}/whitelist`;await run(`${command}; result=$?; echo __LMK_EXIT__:$result`).then(out=>{if(!out.endsWith('__LMK_EXIT__:0'))throw Error('Cannot save list')});newPackage=next.find(pkg=>!packages.includes(pkg))||null;packages=next;renderPackages()}
+async function addPackage(){const pkg=$('packageInput').value.trim();if(!VALID.test(pkg)){notice('Enter a valid Android package name.');return}if(packages.includes(pkg)){notice('Already added.');return}try{const installed=await run(`pm path ${pkg} 2>/dev/null`);if(!installed.startsWith('package:'))throw Error('App is not installed');await savePackages([...packages,pkg]);$('packageInput').value='';notice('App added. Protection applies while the monitor is running.')}catch(e){notice(e.message)}}
+async function removePackage(pkg){try{await savePackages(packages.filter(x=>x!==pkg));notice('App removed. Restart its process to clear an existing pin.')}catch(e){notice(e.message)}}
+function keyValues(raw){const out={};for(const line of raw.split(/[|\r\n]+/)){const i=line.indexOf('=');if(i>0)out[line.slice(0,i)]=line.slice(i+1)}return out}
+const mib=value=>Number.isFinite(Number(value))?`${Math.round(Number(value)/1048576)} MB`:'Unavailable';
+async function diagnostics(){if(!bridge())return;const box=$('deviceDetails');box.replaceChildren();try{
+ const psi=keyValues(await run(`sh ${BASE}/controller.sh diagnostics psi`));
+ $('psiSome').textContent=psi.psi_some?`${psi.psi_some}%`:'Unavailable';$('psiFull').textContent=psi.psi_full?`${psi.psi_full}%`:'Unavailable';
+ const zram=keyValues(await run(`sh ${BASE}/controller.sh diagnostics zram`));
+ $('zramRatio').textContent=Number(zram.zram_data)>0&&Number(zram.zram_physical)>0?`${(Number(zram.zram_data)/Number(zram.zram_physical)).toFixed(1)}×`:'Unavailable';
+ $('zramAlgorithm').textContent=zram.zram_algorithm?`Active algorithm: ${zram.zram_algorithm}`:'Algorithm unavailable';
+ box.append(row('Compressed data',mib(zram.zram_compressed)),row('Physical RAM for ZRAM',mib(zram.zram_physical)));
+ const props=keyValues(await run(`sh ${BASE}/controller.sh diagnostics lmkd`));
+ for(const [key,label] of [['ro.lmk.use_psi','PSI mode'],['ro.lmk.low','Low kill threshold'],['ro.lmk.medium','Medium kill threshold'],['ro.lmk.critical','Critical kill threshold'],['ro.lmk.thrashing_limit','Thrashing limit'],['ro.lmk.swap_util_max','Swap utilization limit'],['ro.lmk.psi_partial_stall_ms','Partial stall trigger'],['ro.lmk.psi_complete_stall_ms','Full stall trigger']])if(props[key])box.append(row(label,props[key]));
+ }catch(e){box.append(row('Diagnostics',`Could not read: ${e.message}`))}}
+async function saveBaseline(){try{await run(`sh ${BASE}/controller.sh snapshot save`);notice('Reference saved');await compareSnapshots()}catch(e){notice(`Snapshot failed: ${e.message}`)}}
+async function compareSnapshots(){const box=$('comparison');box.replaceChildren();if(!bridge()){box.textContent='Open in a module manager.';return}try{const raw=await run(`sh ${BASE}/controller.sh snapshot read`);if(raw==='No snapshot saved'){box.textContent='No reference saved yet.';return}const before=keyValues(raw),ram=await run(`sh ${BASE}/controller.sh ram`),parts=ram.match(/^(\d+)\s+(\d+)$/),psi=keyValues(await run(`sh ${BASE}/controller.sh diagnostics psi`)),zram=keyValues(await run(`sh ${BASE}/controller.sh diagnostics zram`));box.append(row('Reference',`${before.profile||'Unknown'} · ${before.captured||'Unknown time'}`));if(parts){const usedBefore=(Number(before.ram_total)-Number(before.ram_available))/1024,usedNow=(Number(parts[1])-Number(parts[2]))/1024;if(Number.isFinite(usedBefore))box.append(row('RAM used',`${Math.round(usedBefore)} → ${Math.round(usedNow)} MB`))}if(before.psi_some&&psi.psi_some)box.append(row('Pressure · some',`${before.psi_some}% → ${psi.psi_some}%`));if(before.psi_full&&psi.psi_full)box.append(row('Pressure · full',`${before.psi_full}% → ${psi.psi_full}%`));if(before.zram_data&&zram.zram_data)box.append(row('ZRAM data',`${mib(before.zram_data)} → ${mib(zram.zram_data)}`))}catch(e){box.textContent=`Comparison unavailable: ${e.message}`}}
+let activeTab=0,tabSerial=0;
+function stagger(){document.querySelectorAll('.profile').forEach(card=>{card.classList.remove('stagger');void card.offsetWidth;card.classList.add('stagger')})}
+function tabs(){const buttons=[...document.querySelectorAll('.tab')],panels=[...document.querySelectorAll('.panel')];buttons.forEach((button,index)=>button.addEventListener('click',()=>{
+ if(index===activeTab)return;
+ const previous=activeTab,serial=++tabSerial;activeTab=index;
+ const tabBar=document.querySelector('.tabs');tabBar.style.setProperty('--tab-index',String(index));tabBar.classList.add('switching');setTimeout(()=>tabBar.classList.remove('switching'),180);
+ for(const tab of buttons)tab.setAttribute('aria-selected',String(tab===button));
+ const old=panels[previous],next=panels[index];
+ const commit=()=>{if(serial!==tabSerial)return;for(const panel of panels){panel.hidden=panel!==next;panel.classList.remove('enter-right','enter-left','exit-left','exit-right')}next.classList.add(index>previous?'enter-right':'enter-left');if(index===0)stagger();if(index===1){logs();diagnostics();compareSnapshots()}if(index===2)loadPackages()};
+ if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches){commit();return}
+ old.classList.add(index>previous?'exit-left':'exit-right');setTimeout(commit,150);
+ }))}
+const phrases=[
+ ['Make room<br>to move.','Tune memory behavior, then check what actually changed.'],
+ ['Keep your flow<br>in focus.','See how memory pressure affects the apps you use.'],
+ ['Less guessing.<br>More insight.','Compare readings before you choose your next profile.'],
+ ['Memory under<br>your control.','Switch profiles, inspect the result, and restore when needed.']
+];let phraseIndex=0,phraseTimer=0,phraseInterval=0;
+function cyclePhrase(manual=false){if(document.hidden)return;const title=$('heroTitle'),subtitle=$('heroSubtitle');clearTimeout(phraseTimer);title.classList.remove('phrase-in','phrase-out');subtitle.classList.remove('phrase-in','phrase-out');const reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;phraseIndex=(phraseIndex+1)%phrases.length;if(!reduced){void title.offsetWidth;title.classList.add('phrase-out');subtitle.classList.add('phrase-out')}phraseTimer=setTimeout(()=>{title.innerHTML=phrases[phraseIndex][0];subtitle.textContent=phrases[phraseIndex][1];title.classList.remove('phrase-out');subtitle.classList.remove('phrase-out');if(!reduced){title.classList.add('phrase-in');subtitle.classList.add('phrase-in')}},reduced?0:225);if(manual)startPhraseCycle()}
+function startPhraseCycle(){clearInterval(phraseInterval);phraseInterval=setInterval(()=>{if(!document.hidden)cyclePhrase()},7500)}
+const counterState={};function animateCounter(id,current,total){const element=$(id),old=counterState[id];if(old&&old.frame)cancelAnimationFrame(old.frame);const reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;const start=old&&Number.isFinite(old.value)?old.value:0;const state={value:start,frame:0};counterState[id]=state;const draw=value=>{state.value=value;element.textContent='';const n=document.createElement('span'),unit=document.createElement('span');n.className='metric-number';unit.className='counter-unit';n.textContent=Math.round(value).toLocaleString('en-US');unit.textContent=` of ${total.toLocaleString('en-US')} MB`;element.append(n,unit)};if(reduced||document.hidden||start===current||!window.requestAnimationFrame){draw(current);return}const begun=performance.now();const tick=now=>{let progress=Math.min(1,(now-begun)/620),ease=1-Math.pow(1-progress,3);draw(start+(current-start)*ease);if(progress<1)state.frame=requestAnimationFrame(tick)};state.frame=requestAnimationFrame(tick)}
+let themeBusy=false;function switchTheme(){if(themeBusy)return;const root=document.documentElement,next=root.dataset.theme==='dark'?'light':'dark',reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;const commit=()=>{root.dataset.theme=next;document.querySelector('meta[name="theme-color"]').content=next==='light'?'#fcf8f4':'#14121b';try{localStorage.setItem('lmk-theme',next)}catch(e){}};if(reduced){commit();return}themeBusy=true;const rect=$('themeBtn').getBoundingClientRect(),overlay=document.createElement('div');overlay.className='theme-wipe';overlay.style.setProperty('--wipe-x',`${rect.left+rect.width/2}px`);overlay.style.setProperty('--wipe-y',`${rect.top+rect.height/2}px`);overlay.style.setProperty('--wipe-color',next==='light'?'#fcf8f4':'#14121b');document.body.append(overlay);requestAnimationFrame(()=>overlay.classList.add('reveal'));setTimeout(()=>{commit();overlay.classList.add('fade')},540);setTimeout(()=>{overlay.remove();themeBusy=false},840)}
+document.addEventListener('visibilitychange',()=>{if(document.hidden){clearInterval(phraseInterval)}else startPhraseCycle()});startPhraseCycle();
+document.querySelectorAll('.profile').forEach(b=>b.addEventListener('click',()=>pick(b.dataset.mode)));$('applyBtn').addEventListener('click',apply);$('resetBtn').addEventListener('click',restore);$('refreshBtn').addEventListener('click',()=>{const button=$('refreshBtn');button.classList.remove('spin');void button.offsetWidth;button.classList.add('spin');setTimeout(()=>button.classList.remove('spin'),850);refresh();if(activeTab===1)diagnostics();notice('Refreshing device data…')});$('killsRefresh').addEventListener('click',logs);$('serviceRefresh').addEventListener('click',logs);$('diagRefresh').addEventListener('click',diagnostics);$('saveBaseline').addEventListener('click',saveBaseline);$('compareRefresh').addEventListener('click',compareSnapshots);$('packageAdd').addEventListener('click',addPackage);$('packageInput').addEventListener('keydown',e=>{if(e.key==='Enter')addPackage()});$('themeBtn').addEventListener('click',switchTheme);$('nextPhrase').addEventListener('click',()=>cyclePhrase(true));try{const stored=localStorage.getItem('lmk-theme');if(stored==='light'||stored==='dark')document.documentElement.dataset.theme=stored}catch(e){}document.addEventListener('copy',e=>e.preventDefault());document.addEventListener('contextmenu',e=>{if(e.target.tagName!=='INPUT')e.preventDefault()});document.addEventListener('gesturestart',e=>e.preventDefault(),{passive:false});tabs();refresh();setInterval(()=>{if(!document.hidden)metrics()},12000);
+</script></body></html>
